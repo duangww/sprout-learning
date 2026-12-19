@@ -53,8 +53,16 @@ if (!taxonomy.grades[grade]) {
   console.error(`年级「${grade}」不在词表里，可选：${Object.keys(taxonomy.grades).join(' / ')}`)
   process.exit(2)
 }
-if (!taxonomy.topics[topic]) {
-  console.error(`知识点「${topic}」不在词表里，可选：\n  ${Object.entries(taxonomy.topics).map(([k, v]) => `${k}（${v}）`).join('\n  ')}`)
+if (!taxonomy.topics[subject]) {
+  console.error(`科目「${subject}」还没有知识点词表，可选：${Object.keys(taxonomy.topics).join(' / ')}`)
+  process.exit(2)
+}
+if (!taxonomy.topics[subject][topic]) {
+  console.error(
+    `科目 ${subject} 里没有知识点「${topic}」，可选：\n  ${Object.entries(taxonomy.topics[subject])
+      .map(([k, v]) => `${k}（${v}）`)
+      .join('\n  ')}`
+  )
   process.exit(2)
 }
 
@@ -142,10 +150,10 @@ const row = [problemId, fileName, basename(inputPath), shotDate, source, sha256,
 await appendFile(manifestPath, header + row + '\n', 'utf8')
 
 /* ---------- 5. 数据库题目记录 ---------- */
-const title = String(opts.title || `待补标题（${taxonomy.topics[topic]}）`)
+const title = String(opts.title || `待补标题（${taxonomy.topics[subject][topic]}）`)
 const answer = opts.answer != null && opts.answer !== 'true' ? String(opts.answer) : null
 const unit = String(opts.unit || '')
-const type = String(opts.type || taxonomy.topics[topic])
+const type = String(opts.type || taxonomy.topics[subject][topic])
 const status = answer ? 'ready' : 'needs-review'
 
 db.prepare(
@@ -159,7 +167,7 @@ db.prepare(
   title,
   subject,
   grade,
-  taxonomy.topics[topic],
+  taxonomy.topics[subject][topic],
   type,
   unit,
   answer,
@@ -171,7 +179,8 @@ db.prepare(
 console.log('导入完成')
 console.log('  题目 ID : ' + problemId)
 console.log('  文件名  : ' + fileName)
-console.log('  知识点  : ' + taxonomy.topics[topic])
+console.log('  科目    : ' + taxonomy.subjects[subject])
+console.log('  知识点  : ' + taxonomy.topics[subject][topic])
 console.log('  状态    : ' + (status === 'ready' ? '可直接判题' : '待补答案（problems.answer 为空）'))
 console.log('  清单    : ' + manifestPath)
 console.log('  SHA-256 : ' + sha256)

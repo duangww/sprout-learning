@@ -2,6 +2,7 @@ import type { Problem } from '../../types'
 
 export const p3Shadow: Problem = {
   id: 'math_g6_circle-area_0001',
+  subject: 'math',
   no: '题 3',
   title: '求图中阴影部分的面积',
   subtitle: '单位：分米 · 一步一步看清楚',

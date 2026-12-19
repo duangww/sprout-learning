@@ -12,9 +12,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icons/icon-192.png', 'icons/icon-512.png'],
       manifest: {
-        name: '小学数学错题练习',
+        name: '小学错题练习',
         short_name: '错题练习',
-        description: '小学数学错题练习、讲解与复习进度',
+        description: '小学数学 / 英语错题讲解与复习进度',
         lang: 'zh-CN',
         display: 'standalone',
         orientation: 'portrait',

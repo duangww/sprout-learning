@@ -1,9 +1,8 @@
 {
-  "version": 1,
-  "about": "文件名格式：科目_年级_知识点_四位序号.jpg。科目与年级只能取下面的码；知识点必须在下表 topics 里，加图时校验，不在词表里直接报错。",
+  "version": 2,
+  "about": "文件名格式：科目_年级_知识点_四位序号.jpg。科目、年级、知识点都必须在下面的词表里；知识点按科目分开维护，加图时校验，不在词表里直接报错。",
   "subjects": {
     "math": "数学",
-    "chn": "语文",
     "eng": "英语"
   },
   "grades": {
@@ -18,14 +17,20 @@
     "g9": "九年级"
   },
   "topics": {
-    "circle-area": "圆面积·割补",
-    "shadow-area": "阴影面积",
-    "fraction": "分数",
-    "decimal": "小数",
-    "ratio": "比与比例",
-    "geometry-solid": "立体图形",
-    "word-problem": "应用题",
-    "reading": "阅读理解",
-    "grammar": "语法"
+    "math": {
+      "circle-area": "圆面积·割补",
+      "circle-overlap": "多圆重叠",
+      "shadow-area": "阴影面积",
+      "fraction": "分数",
+      "decimal": "小数",
+      "ratio": "比与比例",
+      "geometry-solid": "立体图形",
+      "word-problem": "应用题"
+    },
+    "eng": {
+      "grammar": "语法",
+      "reading": "阅读理解",
+      "words": "词汇"
+    }
   }
 }

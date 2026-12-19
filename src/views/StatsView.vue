@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { Dialog, Notify } from 'quasar'
 import type { EChartsOption } from 'echarts'
 import EChart from '../components/EChart.vue'
+import SubjectSwitch from '../components/SubjectSwitch.vue'
 import { problemMap } from '../data/problems'
 import { formatClock } from '../data/stats'
 import { usePracticeStore } from '../stores/practice'
@@ -154,11 +155,16 @@ function confirmClear() {
     <div class="page-scroll">
       <header class="page-hd">
         <div>
-          <div class="eyebrow">Review</div>
-          <h1>复习概览</h1>
-          <p class="sub">做题量、正确率和错题分布，点图表就能跳到对应的题。</p>
+          <div class="eyebrow">{{ store.subjectInfo.en }} · Review</div>
+          <h1>{{ store.subjectInfo.label }} · 复习概览</h1>
+          <p class="sub">只统计 {{ store.subjectInfo.label }} 的题目；点图表就能跳到对应的错题。</p>
         </div>
       </header>
+
+      <div class="subj-row">
+        <SubjectSwitch />
+        <span class="subj-count">{{ store.subjectProblems.length }} 道题</span>
+      </div>
 
       <div class="kpi-grid">
         <div class="kpi">

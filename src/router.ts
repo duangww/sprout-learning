@@ -20,7 +20,7 @@ router.afterEach((to) => {
     stats: '复习概览'
   }
   const name = names[String(to.name)] || '错题练习'
-  document.title = name + ' · 小学数学错题练习'
+  document.title = name + ' · 小学错题练习'
 })
 
 export default router

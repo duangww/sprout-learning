@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { problems } from '../data/problems'
 import { usePracticeStore } from '../stores/practice'
 import PracticeSheet from '../components/PracticeSheet.vue'
+import SubjectSwitch from '../components/SubjectSwitch.vue'
 import type { Problem } from '../types'
 
 const store = usePracticeStore()
@@ -11,6 +12,8 @@ const router = useRouter()
 
 const sheet = ref(false)
 const current = ref<Problem>(problems[0])
+const list = computed(() => store.subjectProblems)
+const info = computed(() => store.subjectInfo)
 
 onMounted(() => store.init())
 
@@ -30,11 +33,16 @@ function goLesson() {
     <div class="page-scroll">
       <header class="page-hd">
         <div>
-          <div class="eyebrow">Math · 错题练习</div>
-          <h1>今天练一道</h1>
-          <p class="sub">先把这道阴影面积彻底弄懂，新题会陆续加进来。</p>
+          <div class="eyebrow">{{ info.en }} · 错题练习</div>
+          <h1>{{ info.label }} · 今天练一道</h1>
+          <p class="sub">{{ info.intro }}</p>
         </div>
       </header>
+
+      <div class="subj-row">
+        <SubjectSwitch />
+        <span class="subj-count">{{ list.length }} 道题</span>
+      </div>
 
       <div class="stat-strip">
         <button type="button" @click="router.push('/stats')">
@@ -51,8 +59,17 @@ function goLesson() {
         </button>
       </div>
 
-      <div class="span2 stack">
-        <article v-for="p in problems" :key="p.id" class="prob-card">
+      <div v-if="!list.length" class="card card-wide empty">
+        <q-icon name="translate" size="32px" color="grey-4" />
+        <div class="empty-t">{{ info.label }}还没有题目</div>
+        <div class="empty-s">
+          这一科先空着，不硬凑题。等把 {{ info.label }} 的题目照片导进来，它就会出现在这里。
+        </div>
+        <q-btn outline rounded color="grey-8" label="先看数学" @click="store.setSubject('math')" />
+      </div>
+
+      <div v-else class="span2 stack">
+        <article v-for="p in list" :key="p.id" class="prob-card">
           <div class="row1">
             <span class="tag">{{ p.no }}</span>
             <div class="prob-main">
@@ -75,7 +92,7 @@ function goLesson() {
       </div>
 
       <div class="foot-note">
-        做完会自动记进「概览」，做错的题会进「错题集」，可以反复再练。
+        做完会自动记进「概览」，做错的题会进「错题集」，可以反复再练。数学和英语的统计分开算。
       </div>
     </div>
 

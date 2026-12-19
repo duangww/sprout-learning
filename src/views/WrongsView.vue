@@ -5,6 +5,7 @@ import { Notify, useQuasar } from 'quasar'
 import { problemMap } from '../data/problems'
 import { formatClock } from '../data/stats'
 import { usePracticeStore } from '../stores/practice'
+import SubjectSwitch from '../components/SubjectSwitch.vue'
 import type { WrongItem } from '../types'
 
 const store = usePracticeStore()
@@ -30,7 +31,7 @@ onMounted(() => store.init())
 const all = computed(() =>
   store.state.wrongs
     .map((w) => ({ wrong: w, problem: problemMap.get(w.qid) }))
-    .filter((x) => x.problem)
+    .filter((x) => x.problem && x.problem.subject === store.subject)
     .sort((a, b) => b.wrong.lastAt - a.wrong.lastAt)
 )
 
@@ -109,11 +110,16 @@ async function toggle(wrong: WrongItem) {
     <div class="page-scroll">
       <header class="page-hd">
         <div>
-          <div class="eyebrow">Wrong Book</div>
-          <h1>错题集</h1>
+          <div class="eyebrow">{{ store.subjectInfo.en }} · Wrong Book</div>
+          <h1>{{ store.subjectInfo.label }} · 错题集</h1>
           <p class="sub">按知识点归类，做对一次就自动划掉。</p>
         </div>
       </header>
+
+      <div class="subj-row">
+        <SubjectSwitch />
+        <span class="subj-count">{{ counts.all }} 道错题</span>
+      </div>
 
       <div class="seg">
         <button type="button" :class="{ on: filter === 'all' }" @click="filter = 'all'">

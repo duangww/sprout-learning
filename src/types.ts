@@ -1,5 +1,9 @@
 export type WrongStatus = 'todo' | 'done'
 
+import type { SubjectCode } from './data/subjects'
+
+export type { SubjectCode }
+
 export interface Step {
   chip: string
   title: string
@@ -20,6 +24,8 @@ export interface Choice {
 
 export interface Problem {
   id: string
+  /** 科目短码，与文件名里的科目一致：math / eng */
+  subject: SubjectCode
   no: string
   title: string
   subtitle: string

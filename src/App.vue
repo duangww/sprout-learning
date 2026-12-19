@@ -2,9 +2,11 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { useQuasar } from 'quasar'
+import { usePracticeStore } from './stores/practice'
 
 const route = useRoute()
 const $q = useQuasar()
+const store = usePracticeStore()
 
 const isLesson = computed(() => route.path.startsWith('/problem'))
 const isDesktop = computed(() => $q.screen.width >= 1280)
@@ -29,10 +31,10 @@ const items = [
     >
       <div class="drawer-inner column">
         <div class="brand">
-          <span class="logo">3</span>
+          <span class="logo">{{ store.subjectInfo.code === 'eng' ? 'E' : '3' }}</span>
           <div class="brand-txt">
-            <b>数学错题练习</b>
-            <small>六年级 · 阴影面积</small>
+            <b>{{ store.subjectInfo.label }}错题练习</b>
+            <small>{{ store.subjectInfo.en }} · 六年级</small>
           </div>
         </div>
 

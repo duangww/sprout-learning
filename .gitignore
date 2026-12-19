@@ -4,6 +4,9 @@ node_modules/
 # 构建产物
 dist/
 
+# 原题照片副本（构建前由 scripts/sync-photos.mjs 从项目外的照片目录生成，原图不入库）
+public/photos/
+
 # 孩子做题数据：数据库文件绝不入库
 data/*.db
 data/*.db-shm
