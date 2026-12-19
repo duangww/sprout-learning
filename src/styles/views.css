@@ -1,0 +1,189 @@
+/* ================= 少量布局助手 ================= */
+.span2{grid-column:1 / -1}
+.grow{flex:1 1 0}
+.stack{display:flex;flex-direction:column;gap:10px}
+.rowx{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lesson-page{display:flex;flex-direction:column;min-height:0}
+.lesson-page > .page-scroll{flex:1 1 auto}
+.card.empty{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.type-box{display:flex;align-items:center;gap:8px}
+.type-legend{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--ink-soft)}
+.type-legend li{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.type-legend i{width:8px;height:8px;border-radius:50%;display:block}
+.type-legend b{color:var(--ink)}
+
+/* ================= 题库首页 ================= */
+.stat-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+}
+.stat-strip button{
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  background:#fff;border:1px solid #f4e8da;border-radius:16px;
+  padding:11px 8px;text-align:center;box-shadow:var(--shadow-sm);
+  display:flex;flex-direction:column;gap:2px;align-items:center;
+}
+.stat-strip .v{font-size:19px;font-weight:800;letter-spacing:.5px;color:var(--ink)}
+.stat-strip .k{font-size:11px;color:var(--ink-faint);font-weight:700}
+
+.prob-card{
+  position:relative;display:block;width:100%;text-align:left;
+  background:#fff;border:0;border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;cursor:pointer;
+}
+.prob-card .row1{display:flex;align-items:flex-start;gap:10px}
+.prob-main{flex:1 1 auto;min-width:0}
+.prob-card h3{margin:0;font-size:16.5px;font-weight:800;line-height:1.35;flex:1 1 auto}
+.prob-card .sub{margin:5px 0 0;font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.prob-card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.prob-card .acts{display:flex;gap:8px;margin-top:12px}
+.prob-card .acts .btn{flex:1 1 0}
+
+.foot-note{
+  font-size:11.5px;color:#a99883;line-height:1.6;text-align:center;padding:2px 6px 6px;
+}
+
+/* ================= 概览 KPI ================= */
+.kpi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{
+  background:#fff;border-radius:18px;box-shadow:var(--shadow);
+  padding:13px 14px;display:flex;align-items:center;gap:11px;min-height:82px;
+}
+.kpi .num{font-size:25px;font-weight:800;line-height:1;letter-spacing:.5px}
+.kpi .num small{font-size:12px;font-weight:800;margin-left:2px;color:var(--ink-soft)}
+.kpi .lab{font-size:11.5px;color:var(--ink-faint);font-weight:700;margin-top:5px}
+.kpi .grow{min-width:0}
+.ring{
+  --p:0;width:46px;height:46px;flex:0 0 auto;border-radius:50%;
+  background:conic-gradient(var(--green) calc(var(--p) * 1%), #e9f0ec 0);
+  display:grid;place-items:center;position:relative;
+}
+.ring::before{content:"";position:absolute;inset:6px;background:#fff;border-radius:50%}
+.ring span{position:relative;font-size:11px;font-weight:800;color:var(--green)}
+.kpi .ic{
+  width:44px;height:44px;flex:0 0 auto;border-radius:14px;display:grid;place-items:center;
+  background:#fff4e7;color:var(--accent);
+}
+.kpi .ic.green{background:#e9f7f0;color:var(--green)}
+.kpi .ic.red{background:#feecea;color:var(--red)}
+.kpi .ic.blue{background:#eaf3fd;color:var(--blue)}
+
+/* ================= 图表 ================= */
+.chart{width:100%}
+.chart-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chart-inner{min-width:300px}
+.chart-empty{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  padding:22px 10px;font-size:12.5px;color:var(--ink-faint);text-align:center;
+}
+
+/* ================= 错题集 ================= */
+.wrong-card{
+  background:#fff;border-radius:18px;box-shadow:var(--shadow-sm);
+  padding:14px;display:flex;flex-direction:column;gap:9px;
+  border:1px solid #f6ece0;
+}
+.wrong-card .top{display:flex;align-items:flex-start;gap:9px}
+.wrong-card h4{margin:0;font-size:14.5px;font-weight:800;line-height:1.4;flex:1 1 auto}
+.wrong-card .meta{font-size:11.5px;color:var(--ink-faint);line-height:1.6}
+.wrong-card .meta b{color:#a83a31;font-weight:800}
+.wrong-card .acts{display:flex;gap:7px;flex-wrap:wrap}
+.wrong-card .acts .btn{flex:1 1 0;min-width:88px}
+.wrong-group-hd{
+  display:flex;align-items:center;justify-content:space-between;
+  margin:6px 2px 0;
+}
+.wrong-group-hd .t{font-size:12.5px;font-weight:800;color:#7a6a55;letter-spacing:.5px}
+.wrong-group-hd .n{font-size:11.5px;color:var(--ink-faint);font-weight:700}
+.list-stack{display:flex;flex-direction:column;gap:9px}
+
+/* 最近错题（概览里的紧凑列表） */
+.mini-row{
+  display:flex;align-items:center;gap:10px;width:100%;
+  background:#fdfaf6;border:1px solid #f6ecdf;border-radius:14px;
+  padding:10px 12px;cursor:pointer;text-align:left;
+}
+.mini-row .dot{width:8px;height:8px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.mini-row .dot.done{background:var(--green)}
+.mini-row .t{flex:1 1 auto;min-width:0;font-size:13px;font-weight:700;line-height:1.4}
+.mini-row .t span{display:block;font-size:11px;font-weight:600;color:var(--ink-faint);margin-top:2px}
+.mini-row .go{color:#c6b6a4;font-size:16px;font-weight:800;flex:0 0 auto}
+
+/* ================= 练习弹层（Quasar QDialog：窄屏底部 / 宽屏居中） ================= */
+.sheet-card{background:var(--cream);border-radius:22px;width:440px;max-width:100%}
+.sheet-card-mobile{width:100%;max-width:560px;border-radius:24px 24px 0 0}
+.sheet-card .q-card__section{padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet-title{font-size:15px;font-weight:800;line-height:1.4}
+.sheet-q{background:#fff;border-radius:16px;padding:13px 14px;box-shadow:var(--shadow-sm)}
+.sheet-q .no{font-size:11px;font-weight:800;color:#b48a5d;letter-spacing:1px}
+.sheet-q .txt{font-size:14.5px;font-weight:800;margin-top:4px}
+.sheet-q .tip{font-size:12px;color:var(--ink-soft);margin-top:6px;line-height:1.55}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.choice{
+  -webkit-appearance:none;appearance:none;cursor:pointer;
+  background:#fff;border:1.5px solid #efe3d5;border-radius:15px;
+  padding:14px 8px;font-size:17px;font-weight:800;color:#3d4c59;
+  transition:all .16s ease;box-shadow:var(--shadow-sm);
+}
+.choice small{display:block;font-size:10.5px;font-weight:700;color:var(--ink-faint);margin-top:3px}
+.choice.on{border-color:var(--accent);background:#fff5ea;color:#b4581a;box-shadow:0 6px 16px rgba(242,130,47,.22)}
+.choice.right{border-color:var(--green);background:#eefbf4;color:#137a52}
+.choice.wrongpick{border-color:var(--red);background:#fff0ee;color:#b52f26}
+.choice[disabled]{cursor:default}
+
+.result{
+  border-radius:16px;padding:14px;display:flex;gap:11px;align-items:flex-start;
+  background:#eefbf4;border:1px solid #cfeee0;
+}
+.result.bad{background:#fff2f0;border-color:#ffd6d0}
+.result .mark{
+  width:34px;height:34px;flex:0 0 auto;border-radius:50%;display:grid;place-items:center;
+  background:var(--green);color:#fff;font-size:17px;font-weight:800;
+}
+.result.bad .mark{background:var(--red)}
+.result .ttl{font-size:15px;font-weight:800;color:#12694a}
+.result.bad .ttl{color:#a83a31}
+.result .dsc{font-size:12.5px;color:var(--ink-soft);line-height:1.6;margin-top:3px}
+.result .dsc b{color:#2b3a46}
+
+/* ================= 页脚 / 提示 ================= */
+.data-note{
+  font-size:11.5px;color:#a99883;line-height:1.65;
+  background:#fffaf3;border:1px dashed #ecdfcd;border-radius:14px;padding:10px 12px;
+}
+.data-note b{color:#8a755c}
+.danger-btn{
+  width:100%;background:#fff;color:#b52f26;border:1px solid #ffd6d0;
+  font-size:13px;font-weight:800;padding:12px;border-radius:14px;cursor:pointer;
+}
+
+/* ================= 响应式：iPad 两栏，桌面宽版 ================= */
+@media (min-width:768px){
+  .page{max-width:none}
+  .page-scroll{
+    max-width:1024px;margin:0 auto;width:100%;
+    display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;
+    padding:22px 26px 30px;
+  }
+  .page-hd,.seg,.stat-strip,.kpi-grid,.card-wide,.data-note,.danger-btn,.foot-note,
+  .wrong-group-hd,.list-stack,.chart-empty{grid-column:1 / -1}
+  .kpi-grid{grid-template-columns:repeat(4,1fr)}
+  .list-stack{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .kpi{min-height:92px}
+  .chart-empty{padding:16px 10px}
+}
+@media (min-width:1280px){
+  .page-scroll{max-width:1180px;gap:18px;padding:28px 36px 40px}
+  .kpi .num{font-size:29px}
+  .prob-card{padding:20px}
+  .prob-card h3{font-size:18px}
+  .foot-note{max-width:640px;margin:0 auto}
+}
+@media (max-width:400px){
+  .choices{gap:8px}
+  .choice{padding:12px 6px;font-size:16px}
+  .stat-strip .v{font-size:17px}
+  .kpi{padding:11px;gap:9px;min-height:76px}
+  .kpi .num{font-size:22px}
+  .kpi .ring{width:40px;height:40px}
+  .kpi .ic{width:38px;height:38px;border-radius:12px}
+}

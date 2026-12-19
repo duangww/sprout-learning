@@ -1,0 +1,38 @@
+{
+  "name": "math-practice",
+  "private": true,
+  "version": "2.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "serve": "node server/index.mjs",
+    "serve:watch": "node scripts/watchdog.mjs",
+    "start": "npm run build && node server/index.mjs",
+    "status": "node scripts/status.mjs",
+    "task:install": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-task.ps1",
+    "task:query": "powershell -NoProfile -Command \"Get-ScheduledTask -TaskName 'MathPractice Server' | Select-Object TaskName,State; Get-ScheduledTaskInfo -TaskName 'MathPractice Server' | Select-Object LastRunTime,LastTaskResult,NumberOfMissedRuns\"",
+    "task:start": "powershell -NoProfile -Command \"Start-ScheduledTask -TaskName 'MathPractice Server'\"",
+    "task:stop": "powershell -NoProfile -Command \"Stop-ScheduledTask -TaskName 'MathPractice Server'\"",
+    "db:backup": "node server/backup.mjs",
+    "photo:import": "node scripts/import-photo.mjs"
+  },
+  "dependencies": {
+    "@quasar/extras": "^2.1.0",
+    "echarts": "^6.1.0",
+    "express": "^5.3.0",
+    "pinia": "^4.1.1",
+    "quasar": "^2.36.0",
+    "vue": "^3.5.48",
+    "vue-router": "^5.7.6"
+  },
+  "devDependencies": {
+    "@quasar/vite-plugin": "^2.0.2",
+    "@vitejs/plugin-vue": "^6.1.2",
+    "sass": "^1.109.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}
